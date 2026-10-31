@@ -6,6 +6,7 @@ import Others from './components/Others';
 import Footer from './components/Footer';
 import Up from './components/Up';
 
+
 function App() {
   return (
     <div>
@@ -19,4 +20,4 @@ function App() {
   )
 }
 
-export default App
+export default App;
