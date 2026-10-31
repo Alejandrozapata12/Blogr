@@ -1,21 +1,15 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import logoSrc from '../assets/logo.svg';
 import hamburgerIcon from '../assets/icon-hamburger.svg';
 import closeIcon from '../assets/icon-close.svg';
 import '../css/NavBar.css';
 
 function NavBar() {
-  const [showToast, setShowToast] = useState(false);
   const [isOpen, setIsOpen] = useState(false); // Estado para abrir/cerrar el menú en móviles
 
-  const handleClick = (e) => {
-    e.preventDefault();
-    setShowToast(true);
-    setIsOpen(false); // Cierra el menú al hacer clic en una opción en móvil
-
-    setTimeout(() => {
-      setShowToast(false);
-    }, 3000);
+  const handleNavigate = () => {
+    setIsOpen(false);
   };
 
   const toggleMenu = () => {
@@ -43,23 +37,16 @@ function NavBar() {
         {/* Contenedor de enlaces y botones adaptado */}
         <div className={`nav-menu-wrapper ${isOpen ? 'active' : ''}`}>
           <div className="items">
-            <a href="#" onClick={handleClick}>Product</a>
-            <a href="#" onClick={handleClick}>Company</a>
-            <a href="#" onClick={handleClick}>Connect</a>
+            <Link to="/product" onClick={handleNavigate}>Product</Link>
+            <Link to="/company" onClick={handleNavigate}>Company</Link>
+            <Link to="/connect" onClick={handleNavigate}>Connect</Link>
           </div>
           <div className="btns-co">
-            <button className='btn-login' onClick={handleClick}>Login</button>
-            <button className='btn-signUp' onClick={handleClick}>Sign Up</button>
+            <Link className="btn-login" to="/login" onClick={handleNavigate}>Login</Link>
+            <Link className="btn-signUp" to="/signup" onClick={handleNavigate}>Sign Up</Link>
           </div>
         </div>
       </nav>
-
-      {/* Notificación tipo Toast */}
-      {showToast && (
-        <div className="toast-construction">
-          Under construction
-        </div>
-      )}
     </div>
   );
 }

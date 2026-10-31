@@ -1,4 +1,5 @@
 import '../css/Footer.css';
+import { Link } from 'react-router-dom';
 import logo from '../assets/logo.svg';
 
 function Footer() {
@@ -12,26 +13,26 @@ function Footer() {
           <div className="footer-column">
             <h4>Product</h4>
             <ul>
-              <li><a href="#overview">Overview</a></li>
-              <li><a href="#pricing">Pricing</a></li>
-              <li><a href="#marketplace">Marketplace</a></li>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#integrations">Integrations</a></li>
+              <li><Link to="/product">Overview</Link></li>
+              <li><Link to="/product/pricing">Pricing</Link></li>
+              <li><Link to="/product/marketplace">Marketplace</Link></li>
+              <li><Link to="/product">Features</Link></li>
+              <li><Link to="/product/integrations">Integrations</Link></li>
             </ul>
           </div>
           <div className="footer-column">
             <h4>Company</h4>
             <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#team">Team</a></li>
-              <li><a href="#blog">Blog</a></li>
-              <li><a href="#careers">Careers</a></li>
+              <li><Link to="/company/about">About</Link></li>
+              <li><Link to="/company/team">Team</Link></li>
+              <li><Link to="/company/blog">Blog</Link></li>
+              <li><Link to="/company/careers">Careers</Link></li>
             </ul>
           </div>
           <div className="footer-column">
             <h4>Connect</h4>
             <ul>
-              <li><a href="#contact">Contact</a></li>
+              <li><Link to="/connect/contact">Contact</Link></li>
               <li><a href="#newsletter">Newsletter</a></li>
               <li><a href="#linkedin">LinkedIn</a></li>
             </ul>

@@ -1,0 +1,211 @@
+:root {
+  --pricing-ink: #252b45;
+  --pricing-muted: #666b7d;
+  --pricing-paper: #f7f8fb;
+  --pricing-coral: #ff6b5f;
+  --pricing-teal: #287c76;
+  --pricing-line: #e3e6ee;
+}
+
+body:has(.pricing-content) {
+  background: var(--pricing-paper);
+}
+
+body:has(.pricing-content) #root > div > h1 {
+  margin: 0;
+  padding: 3.5rem 1.5rem 0.5rem;
+  color: var(--pricing-ink);
+  text-align: center;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+body:has(.pricing-content) #root > div > p {
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  color: var(--pricing-muted);
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.pricing-content {
+  width: min(100% - 3rem, 68rem);
+  margin: 2.5rem auto 5rem;
+  color: var(--pricing-ink);
+}
+
+.pricing-content h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.pricing-content > p {
+  margin: 0.75rem 0 2rem;
+  color: var(--pricing-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.pricing-content ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pricing-content li {
+  position: relative;
+  display: grid;
+  min-height: 13rem;
+  place-items: center;
+  overflow: hidden;
+  padding: 2rem;
+  border: 1px solid var(--pricing-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pricing-ink);
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+  box-shadow: 0 12px 30px rgb(37 43 69 / 7%);
+  opacity: 0;
+  animation: pricing-card-enter 600ms ease forwards;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.pricing-content li::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--pricing-coral);
+  content: "";
+}
+
+.pricing-content li:nth-child(2) {
+  border-color: var(--pricing-coral);
+  background: #fff2ef;
+  animation-delay: 100ms;
+}
+
+.pricing-content li:nth-child(3) {
+  color: #fff;
+  background: var(--pricing-ink);
+  animation-delay: 200ms;
+}
+
+.pricing-content li:nth-child(3)::before {
+  background: var(--pricing-teal);
+}
+
+.pricing-content li:hover {
+  z-index: 1;
+  transform: translateY(-8px);
+  border-color: var(--pricing-coral);
+  box-shadow: 0 22px 40px rgb(37 43 69 / 14%);
+}
+
+.pricing-actions {
+  display: flex;
+  justify-content: center;
+  margin: -2rem auto 4rem;
+}
+
+.pricing-home-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--pricing-ink);
+  border-radius: 999px;
+  color: var(--pricing-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.pricing-home-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--pricing-coral);
+  background: var(--pricing-coral);
+  color: #fff;
+}
+
+.pricing-home-button:focus-visible {
+  outline: 3px solid var(--pricing-teal);
+  outline-offset: 3px;
+}
+
+@keyframes pricing-card-enter {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .pricing-content ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing-content li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(.pricing-content) #root > div > h1 {
+    padding-top: 2.5rem;
+    font-size: 2.25rem;
+  }
+
+  .pricing-content {
+    width: min(100% - 2rem, 28rem);
+    margin: 2rem auto 3rem;
+  }
+
+  .pricing-content h2 {
+    font-size: 1.65rem;
+  }
+
+  .pricing-content ul {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .pricing-content li,
+  .pricing-content li:last-child {
+    min-height: 9rem;
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-content li {
+    opacity: 1;
+    animation: none;
+    transition: none;
+  }
+
+  .pricing-content li:hover {
+    transform: none;
+  }
+}
