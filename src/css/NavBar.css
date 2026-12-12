@@ -1,4 +1,5 @@
 .nav-container {
+    width: 100%;
     margin-top: 2rem;
     display: flex;
     align-items: center;
@@ -7,11 +8,18 @@
     position: relative;
 }
 
+.site-layout-inner > .nav-container {
+    margin-top: 0;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    background: linear-gradient(110deg, hsl(356, 100%, 66%), hsl(353, 100%, 62%));
+}
+
 .logo img {
     display: block;
 }
 
-/* Desktop: enlaces a la izquierda del grupo, botones a la derecha */
+/* Desktop navigation links and account actions */
 .nav-menu-wrapper {
     display: flex;
     align-items: center;
@@ -79,15 +87,11 @@ button {
     }
 }
 
-/* ==========================================
-   DISEÑO RESPONSIVO (Móviles y Tablets)
-   ========================================== */
 @media (max-width: 768px) {
     .menu-toggle {
         display: block;
     }
 
-    /* Menú flotante estilo tarjeta móvil */
     .nav-menu-wrapper {
         display: none;
         flex: none;
@@ -107,7 +111,6 @@ button {
         gap: 2rem;
     }
 
-    /* Se muestra cuando se activa el estado en React */
     .nav-menu-wrapper.active {
         display: flex;
     }

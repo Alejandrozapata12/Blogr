@@ -1,4 +1,4 @@
-/* Estilos compartidos por Main.jsx y Others.jsx (antes duplicados en Main.css, Other.css y MobileResponsive.css) */
+/* Shared styles for Main.jsx and Others.jsx. */
 
 .container-main {
     display: flex;
@@ -18,7 +18,7 @@
     color: var(--Gray-600);
 }
 
-/* Móvil: una columna, centrada */
+/* Mobile: one centered column. */
 .container-comp {
     display: flex;
     flex-direction: column;
@@ -56,12 +56,12 @@
     margin-bottom: 1.5rem;
 }
 
-/* En móvil la imagen de Main va arriba del texto, como en Others */
+/* On mobile, place the Main illustration above its text, as in Others. */
 .img-first-mobile picture {
     order: -1;
 }
 
-/* Desktop: dos columnas */
+/* Desktop: two columns. */
 @media (min-width: 992px) {
     .container-main {
         padding: 4rem 5%;

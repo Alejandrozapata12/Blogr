@@ -35,7 +35,7 @@ html {
 body {
   width: 100%;
   font-family: sans-serif;
-  /* Red de seguridad: los desbordes reales se corrigen en cada componente */
+  /* Overflow issues should be corrected in the component that causes them. */
   overflow-x: hidden;
 }
 

@@ -6,36 +6,37 @@ import closeIcon from '../assets/icon-close.svg';
 import '../css/NavBar.css';
 
 function NavBar() {
-  const [isOpen, setIsOpen] = useState(false); // Estado para abrir/cerrar el menú en móviles
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleNavigate = () => {
     setIsOpen(false);
   };
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
+    setIsOpen((open) => !open);
   };
 
   return (
-    <div>
-      <nav className="nav-container">
-        <span className="logo">
-          <img src={logoSrc} alt="Logo-blog" />
-        </span>
+    <nav className="nav-container" aria-label="Primary navigation">
+        <Link className="logo" to="/" onClick={handleNavigate} aria-label="Blogr home">
+          <img src={logoSrc} alt="Blogr logo" />
+        </Link>
 
-        {/* Botón hamburguesa para móviles */}
         <button
           type="button"
           className="menu-toggle"
           onClick={toggleMenu}
-          aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
+          aria-controls="primary-navigation"
         >
           <img src={isOpen ? closeIcon : hamburgerIcon} alt="" />
         </button>
 
-        {/* Contenedor de enlaces y botones adaptado */}
-        <div className={`nav-menu-wrapper ${isOpen ? 'active' : ''}`}>
+        <div
+          className={`nav-menu-wrapper ${isOpen ? 'active' : ''}`}
+          id="primary-navigation"
+        >
           <div className="items">
             <Link to="/product" onClick={handleNavigate}>Product</Link>
             <Link to="/company" onClick={handleNavigate}>Company</Link>
@@ -46,8 +47,7 @@ function NavBar() {
             <Link className="btn-signUp" to="/signup" onClick={handleNavigate}>Sign Up</Link>
           </div>
         </div>
-      </nav>
-    </div>
+    </nav>
   );
 }
 

@@ -29,7 +29,7 @@ function ScrollToTop() {
   return (
     <>
       {isVisible && (
-        <button onClick={scrollToTop} className="scroll-to-top" aria-label="Volver arriba">
+        <button onClick={scrollToTop} className="scroll-to-top" aria-label="Scroll to top">
           ↑
         </button>
       )}

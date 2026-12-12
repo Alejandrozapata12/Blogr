@@ -5,9 +5,8 @@
 }
 
 /*
-  Los círculos van como fondo del propio card: así se recortan con sus
-  esquinas redondeadas y los teléfonos pueden sobresalir por arriba
-  (overflow: visible) sin que se corten.
+  Keep the circles on the card background so its rounded corners clip them
+  while the phone illustration can extend beyond the card.
 */
 .Art {
   display: flex;
@@ -26,7 +25,7 @@
   position: relative;
 }
 
-/* Móvil: los teléfonos sobresalen 140px por encima del card */
+/* On mobile, the phones extend 140px above the card. */
 .image-container {
   display: flex;
   justify-content: center;
@@ -69,14 +68,14 @@
     background-position: -140px center, center;
   }
 
-  /* Los teléfonos salen del card por arriba y por abajo, centrados en la columna izquierda */
+  /* Center the phone illustration in the left column and let it overflow vertically. */
   .image-container {
     grid-column: 1;
     margin: 0;
     justify-content: center;
     align-items: flex-start;
     align-self: center;
-    /* altura 0 para no empujar el alto del card; la imagen se desplaza con translate */
+    /* Prevent the image from increasing the card height; position it with transform. */
     height: 0;
     overflow: visible;
   }

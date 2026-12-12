@@ -1,4 +1,5 @@
 import '../css/Complement.css';
+import { Link } from 'react-router-dom';
 
 function Complement() {
   return (
@@ -7,8 +8,8 @@ function Complement() {
         <p className='par-complement'>Grow your audience and build your online brand</p>
 
         <div className="btn-container-comp">
-            <button className='btn-start'>Start for free</button>
-            <button className='btn-learn-more'>Learn more</button>
+            <Link className='btn-start' to="/signup">Start for free</Link>
+            <Link className='btn-learn-more' to="/#features">Learn more</Link>
         </div>
     </div>
   )

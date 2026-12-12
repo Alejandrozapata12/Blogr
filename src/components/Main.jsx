@@ -4,7 +4,7 @@ import '../css/Main.css';
 
 function Main() {
   return (
-    <div className='container-main'>
+    <section className='container-main' id="features">
         <h2 className="title-main">Designed for the future</h2>
         <div className="container-comp img-first-mobile">
             <div className="cot">
@@ -22,7 +22,7 @@ function Main() {
                 <img src={futureMobile} alt="Editor illustration" className='img-main' />
             </picture>
         </div>
-    </div>
+    </section>
   )
 }
 
